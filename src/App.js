@@ -49,7 +49,6 @@ export default function App() {
   }
 
   function handleSplitBill(value) {
-    console.log(value);
     setFriends((friends) =>
       friends.map((friend) =>
         friend.id === selectedFriend.id
@@ -57,6 +56,8 @@ export default function App() {
           : friend,
       ),
     );
+
+    setSelectedFriend(null);
   }
 
   return (
@@ -114,9 +115,7 @@ function Friend({ friend, onSelection, selectedFriend }) {
           {friend.name} owes you {Math.max(friend.balance)}$
         </p>
       )}
-      {friend.balance === 0 && (
-        <p className="red">You and {friend.name} are even</p>
-      )}
+      {friend.balance === 0 && <p>You and {friend.name} are even</p>}
 
       <Button onClick={() => onSelection(friend)}>
         {isSelected ? "Close" : "Select"}
